@@ -1,3 +1,4 @@
+import os
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -39,35 +40,40 @@ def seed_demo_data(db: Session) -> None:
     if db.query(User).first() is not None:
         return
 
+    # On Vercel, never create accounts with the passwords published in this repo
+    demo_password = os.getenv("DEMO_PASSWORD")
+    if os.getenv("VERCEL") and not demo_password:
+        raise RuntimeError("Set the DEMO_PASSWORD environment variable before deploying")
+
     # 1. Users (admin, teachers, students)
     admin = User(
         full_name="Campus Admin",
         email="admin@campusdesk.edu",
-        password_hash=hash_password("admin123"),
+        password_hash=hash_password(demo_password or "admin123"),
         role=UserRole.ADMIN.value,
     )
     grace = User(
         full_name="Dr. Grace Hopper",
         email="grace.hopper@campusdesk.edu",
-        password_hash=hash_password("teacher123"),
+        password_hash=hash_password(demo_password or "teacher123"),
         role=UserRole.TEACHER.value,
     )
     alan = User(
         full_name="Dr. Alan Turing",
         email="alan.turing@campusdesk.edu",
-        password_hash=hash_password("teacher123"),
+        password_hash=hash_password(demo_password or "teacher123"),
         role=UserRole.TEACHER.value,
     )
     alice = User(
         full_name="Alice Johnson",
         email="alice@campusdesk.edu",
-        password_hash=hash_password("student123"),
+        password_hash=hash_password(demo_password or "student123"),
         role=UserRole.STUDENT.value,
     )
     bob = User(
         full_name="Bob Smith",
         email="bob@campusdesk.edu",
-        password_hash=hash_password("student123"),
+        password_hash=hash_password(demo_password or "student123"),
         role=UserRole.STUDENT.value,
     )
     db.add_all([admin, grace, alan, alice, bob])
