@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Desk - Login &amp; Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=6" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">CD</span>
+        <div>
+          <strong>Campus Desk</strong>
+          <small>IPS Academy, Indore</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Courses &amp; Directory</a>
+        <a href="/events">Events &amp; Notices</a>
+        <a href="/admission">Online Admission</a>
+        <a href="/helpdesk">AI Help Desk</a>
+        <a href="/map">Campus Map</a>
+        <a href="/student">Student Portal</a>
+        <a href="/teacher">Teacher Portal</a>
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/login" id="auth-link">Account / Login</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div>Knowledge Village, A.B. Road, Indore</div>
+        <div>Helpline: 0731-4014601</div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu">Menu</button>
+          <span class="topbar-title">Account &amp; Authentication</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="topbar-pill">IPS Academy • Indore</span>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="status-msg"></div>
+
+        <section class="card">
+          <h2>Demo Accounts</h2>
+          <p class="muted" style="margin: 0;">
+            <strong>Admin:</strong> admin@campusdesk.edu / admin123 &nbsp;|&nbsp;
+            <strong>Teacher:</strong> grace.hopper@campusdesk.edu / teacher123 &nbsp;|&nbsp;
+            <strong>Student:</strong> alice@campusdesk.edu / student123
+          </p>
+        </section>
+
+        <div class="auth-grid">
+          <section class="card">
+            <h2>Sign In</h2>
+            <p class="muted">Access your Student, Teacher, or Admin workspace.</p>
+            <form id="login-form">
+              <input id="login-email" type="email" placeholder="Email" required />
+              <input id="login-password" type="password" placeholder="Password" required />
+              <button class="btn-primary" type="submit">Login</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <h2>Student Registration</h2>
+            <p class="muted">Create a student account to view fees, book meetings, and sign up for events.</p>
+            <form id="register-form">
+              <input id="reg-name" type="text" placeholder="Full Name" required />
+              <input id="reg-email" type="email" placeholder="Email" required />
+              <input id="reg-password" type="password" placeholder="Password (min 6 chars)" required minlength="6" />
+              <button class="btn-primary" type="submit">Register as Student</button>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js?v=3"></script>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

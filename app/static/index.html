@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Desk - Courses &amp; Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=6" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">CD</span>
+        <div>
+          <strong>Campus Desk</strong>
+          <small>IPS Academy, Indore</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Courses &amp; Directory</a>
+        <a href="/events">Events &amp; Notices</a>
+        <a href="/admission">Online Admission</a>
+        <a href="/helpdesk">AI Help Desk</a>
+        <a href="/map">Campus Map</a>
+        <a href="/student">Student Portal</a>
+        <a href="/teacher">Teacher Portal</a>
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/login" id="auth-link">Account / Login</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div>Knowledge Village, A.B. Road, Indore</div>
+        <div>Helpline: 0731-4014601</div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu">Menu</button>
+          <span class="topbar-title">Academic Directory</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="topbar-pill">IPS Academy • Indore</span>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="saas-hero">
+          <div>
+            <span class="hero-tag">Indore's Premier College • Est. 1994</span>
+            <h1>IPS Academy, Indore</h1>
+            <p>
+              Unified academic workspace for exploring undergraduate and postgraduate programs across
+              Engineering, Computer Applications, Management, Law, Architecture, Science, Commerce, and Pharmacy.
+            </p>
+            <div class="hero-actions">
+              <a href="#directory"><button class="btn-primary" type="button">Browse Programs</button></a>
+              <a href="/admission"><button class="btn-secondary" type="button">Online Admission</button></a>
+              <a href="/helpdesk"><button class="btn-secondary" type="button">AI Help Desk</button></a>
+            </div>
+          </div>
+          <div class="hero-photo">
+            <img src="/static/images/ips_campus_hero.jpg?v=2" alt="IPS Academy, Knowledge Village, Indore" />
+          </div>
+          <div class="hero-stats">
+            <div class="stat-tile"><strong>58 Acres</strong><span>Knowledge Village</span></div>
+            <div class="stat-tile"><strong>8 Institutes</strong><span>Specialized Schools</span></div>
+            <div class="stat-tile"><strong>14+ Programs</strong><span>UG &amp; PG Degrees</span></div>
+            <div class="stat-tile"><strong>Indore, M.P.</strong><span>A.B. Road Campus</span></div>
+          </div>
+        </section>
+
+        <section class="card" id="directory">
+          <h2>Program &amp; Course Directory</h2>
+          <p class="muted" id="user-status">Browsing as: Visitor</p>
+          <div class="row">
+            <input id="search-input" type="text" placeholder="Search courses..." style="flex: 2;" />
+            <select id="dept-filter" style="flex: 1;">
+              <option value="">All Departments</option>
+            </select>
+            <button class="btn-primary" id="search-btn" type="button">Search</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Courses &amp; Programs</h2>
+          <div id="courses-list" class="grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>Campus Gallery</h2>
+          <div class="gallery-grid">
+            <div class="gallery-card">
+              <img src="/static/images/ips_campus_hero.jpg?v=2" alt="IPS Academy Indore Aerial Campus" loading="lazy" />
+              <div class="caption">IPS Academy, Knowledge Village — A.B. Road, Indore</div>
+            </div>
+            <div class="gallery-card">
+              <img src="/static/images/ips_campus_library.jpg?v=2" alt="IPS Academy Indore Campus &amp; Students" loading="lazy" />
+              <div class="caption">Campus Courtyard &amp; Student Life — Indore</div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js?v=3"></script>
+  <script src="/static/js/visitor.js?v=2"></script>
+</body>
+</html>

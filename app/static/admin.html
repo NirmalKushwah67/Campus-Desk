@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Desk - Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=6" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">CD</span>
+        <div>
+          <strong>Campus Desk</strong>
+          <small>IPS Academy, Indore</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Courses &amp; Directory</a>
+        <a href="/events">Events &amp; Notices</a>
+        <a href="/admission">Online Admission</a>
+        <a href="/helpdesk">AI Help Desk</a>
+        <a href="/map">Campus Map</a>
+        <a href="/student">Student Portal</a>
+        <a href="/teacher">Teacher Portal</a>
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/login" id="auth-link">Account / Login</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div>Knowledge Village, A.B. Road, Indore</div>
+        <div>Helpline: 0731-4014601</div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu">Menu</button>
+          <span class="topbar-title">Admin Dashboard</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="topbar-pill">IPS Academy • Indore</span>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="admin-msg" style="position: sticky; top: 72px; z-index: 100;"></div>
+
+        <section id="admin-login-prompt" class="card" hidden>
+          <h2>Admin Login Required</h2>
+          <p class="muted">Please log in with an Admin account (e.g. <strong>admin@campusdesk.edu</strong> / <strong>admin123</strong>) to manage Campus Desk.</p>
+          <a href="/login"><button class="btn-primary" type="button">Go to Login</button></a>
+        </section>
+
+        <div id="admin-panel-body" hidden>
+          <section class="card">
+            <h1>Admin Dashboard</h1>
+            <div id="dashboard-summary" class="grid"></div>
+          </section>
+
+          <section class="card">
+            <h2>Add Department</h2>
+            <form id="dept-form" class="row">
+              <input id="dept-name" type="text" placeholder="Department Name (e.g. Department of Computer Science &amp; Engineering)" required style="flex: 2;" />
+              <input id="dept-code" type="text" placeholder="Code (e.g. CSE)" required style="flex: 1;" />
+              <button class="btn-primary" type="submit">Add Department</button>
+            </form>
+            <div id="admin-depts"></div>
+          </section>
+
+          <section class="card">
+            <h2 id="teacher-form-title">Add Teacher</h2>
+            <form id="teacher-form">
+              <input id="teacher-edit-id" type="hidden" />
+              <div class="row">
+                <input id="teacher-name" type="text" placeholder="Full Name" required style="flex: 1;" />
+                <input id="teacher-email" type="email" placeholder="Email" required style="flex: 1;" />
+              </div>
+              <div class="row">
+                <input id="teacher-designation" type="text" placeholder="Designation (e.g. Professor)" required style="flex: 1;" />
+                <input id="teacher-qual" type="text" placeholder="Qualification (e.g. Ph.D.)" style="flex: 1;" />
+              </div>
+              <div class="row">
+                <select id="teacher-dept" style="flex: 1;"><option value="">Select Department</option></select>
+                <input id="teacher-office" type="text" placeholder="Office Room" style="flex: 1;" />
+              </div>
+              <textarea id="teacher-bio" rows="2" placeholder="Short bio..."></textarea>
+              <button class="btn-primary" type="submit">Save Teacher</button>
+              <button class="btn-secondary" type="button" id="teacher-cancel" hidden>Cancel Edit</button>
+            </form>
+            <div id="admin-teachers" class="grid" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="card">
+            <h2 id="course-form-title">Add Course</h2>
+            <form id="course-form">
+              <input id="course-edit-id" type="hidden" />
+              <div class="row">
+                <input id="course-title" type="text" placeholder="Course Title" required style="flex: 2;" />
+                <input id="course-code" type="text" placeholder="Course Code (e.g. CS101)" required style="flex: 1;" />
+              </div>
+              <div class="row">
+                <input id="course-sem" type="number" min="1" max="12" value="1" placeholder="Semester" required style="flex: 1;" />
+                <input id="course-credits" type="number" min="1" max="10" value="3" placeholder="Credits" required style="flex: 1;" />
+              </div>
+              <div class="row">
+                <select id="course-dept" style="flex: 1;"><option value="">Select Department</option></select>
+                <select id="course-teacher" style="flex: 1;"><option value="">Select Teacher</option></select>
+              </div>
+              <textarea id="course-desc" rows="2" placeholder="Course description..."></textarea>
+              <button class="btn-primary" type="submit">Save Course</button>
+              <button class="btn-secondary" type="button" id="course-cancel" hidden>Cancel Edit</button>
+            </form>
+            <div id="admin-courses" class="grid" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="card">
+            <h2>Admission Applications</h2>
+            <div id="admin-admissions" class="grid"></div>
+          </section>
+
+          <section class="card">
+            <h2>Manage Notices</h2>
+            <form id="notice-form">
+              <div class="row">
+                <input id="notice-title" type="text" placeholder="Notice Title" required style="flex: 2;" />
+                <select id="notice-role" style="flex: 1;">
+                  <option value="all">All</option>
+                  <option value="visitor">Visitor</option>
+                  <option value="student">Student</option>
+                  <option value="teacher">Teacher</option>
+                </select>
+              </div>
+              <textarea id="notice-content" rows="2" placeholder="Notice content..." required></textarea>
+              <button class="btn-primary" type="submit">Post Notice</button>
+            </form>
+            <div id="admin-notices" class="grid" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="card">
+            <h2>Manage Events &amp; Activities</h2>
+            <form id="event-form">
+              <div class="row">
+                <input id="event-title" type="text" placeholder="Event / Activity Title" required style="flex: 2;" />
+                <select id="event-kind" style="flex: 1;">
+                  <option value="event">Event</option>
+                  <option value="activity">Activity</option>
+                </select>
+              </div>
+              <div class="row">
+                <input id="event-date" type="datetime-local" required style="flex: 1;" />
+                <input id="event-location" type="text" placeholder="Location" style="flex: 1;" />
+              </div>
+              <textarea id="event-desc" rows="2" placeholder="Description..."></textarea>
+              <button class="btn-primary" type="submit">Create Event / Activity</button>
+            </form>
+            <div id="admin-events" class="grid" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="card">
+            <h2>Manage Fee Records</h2>
+            <form id="fee-form">
+              <div class="row">
+                <select id="fee-student" required style="flex: 2;"><option value="">Select Student</option></select>
+                <input id="fee-semester" type="text" placeholder="Semester (e.g. Fall 2026)" required style="flex: 1;" />
+              </div>
+              <div class="row">
+                <input id="fee-amount" type="number" step="0.01" min="1" placeholder="Amount" required style="flex: 1;" />
+                <select id="fee-status" style="flex: 1;">
+                  <option value="pending">Pending</option>
+                  <option value="paid">Paid</option>
+                </select>
+              </div>
+              <input id="fee-desc" type="text" placeholder="Description (e.g. Tuition Fee)" />
+              <button class="btn-primary" type="submit">Add Fee Record</button>
+            </form>
+            <div id="admin-fees" class="grid" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="card">
+            <h2>Student Complaints</h2>
+            <div id="admin-complaints" class="grid"></div>
+          </section>
+
+          <section class="card">
+            <h2>AI Knowledge Base</h2>
+            <form id="kb-form">
+              <div class="row">
+                <input id="kb-title" type="text" placeholder="FAQ Title" required style="flex: 2;" />
+                <input id="kb-cat" type="text" placeholder="Category (e.g. admissions)" value="general" style="flex: 1;" />
+              </div>
+              <textarea id="kb-content" rows="2" placeholder="Answer / Information..." required></textarea>
+              <button class="btn-primary" type="submit">Add Knowledge Base Entry</button>
+            </form>
+            <div id="admin-kb" class="grid" style="margin-top: 14px;"></div>
+          </section>
+
+          <section class="card">
+            <h2>AI Help Desk Tickets</h2>
+            <div id="admin-tickets" class="grid"></div>
+          </section>
+
+          <section class="card">
+            <h2 id="loc-form-title">Manage Campus Map Locations</h2>
+            <form id="loc-form">
+              <input id="loc-edit-id" type="hidden" />
+              <div class="row">
+                <input id="loc-name" type="text" placeholder="Help Desk Name" required style="flex: 1;" />
+                <input id="loc-building" type="text" placeholder="Building / Room" required style="flex: 1;" />
+              </div>
+              <div class="row">
+                <input id="loc-phone" type="text" placeholder="Phone Number" required style="flex: 1;" />
+                <input id="loc-hours" type="text" placeholder="Hours (e.g. Mon-Fri 9 AM - 5 PM)" value="Mon-Fri 9:00 AM - 5:00 PM" required style="flex: 1;" />
+              </div>
+              <div class="row">
+                <input id="loc-lat" type="number" step="any" min="-90" max="90" placeholder="Latitude (e.g. 22.6547)" required style="flex: 1;" />
+                <input id="loc-lng" type="number" step="any" min="-180" max="180" placeholder="Longitude (e.g. 75.8260)" required style="flex: 1;" />
+              </div>
+              <button class="btn-primary" type="submit">Save Location</button>
+              <button class="btn-secondary" type="button" id="loc-cancel" hidden>Cancel Edit</button>
+            </form>
+            <div id="admin-locations" class="grid" style="margin-top: 14px;"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js?v=3"></script>
+  <script src="/static/js/admin.js?v=4"></script>
+</body>
+</html>

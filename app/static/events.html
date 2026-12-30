@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Desk - Events, Activities &amp; Notices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css?v=6" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark">CD</span>
+        <div>
+          <strong>Campus Desk</strong>
+          <small>IPS Academy, Indore</small>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="/">Courses &amp; Directory</a>
+        <a href="/events">Events &amp; Notices</a>
+        <a href="/admission">Online Admission</a>
+        <a href="/helpdesk">AI Help Desk</a>
+        <a href="/map">Campus Map</a>
+        <a href="/student">Student Portal</a>
+        <a href="/teacher">Teacher Portal</a>
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/login" id="auth-link">Account / Login</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div>Knowledge Village, A.B. Road, Indore</div>
+        <div>Helpline: 0731-4014601</div>
+      </div>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Toggle menu">Menu</button>
+          <span class="topbar-title">Events &amp; Notices</span>
+        </div>
+        <div class="topbar-meta">
+          <span class="topbar-pill">IPS Academy • Indore</span>
+        </div>
+      </header>
+
+      <main class="container">
+        <div id="events-msg"></div>
+
+        <section class="card">
+          <h2>Campus Notices</h2>
+          <div id="notices-list" class="grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>Events &amp; Activities</h2>
+          <p class="muted">Students can sign up once per event or activity.</p>
+          <div id="events-list" class="grid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js?v=3"></script>
+  <script src="/static/js/events.js"></script>
+</body>
+</html>
