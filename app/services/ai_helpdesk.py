@@ -46,10 +46,81 @@ STUDENT_SUMMARY_WORDS = {
     "everything", "summary", "overview", "status", "record", "records", "profile", "pending",
 }
 
+HINDI_TO_ENGLISH_KEYWORDS = {
+    # Devanagari Hindi
+    "कोर्स": "course",
+    "पाठ्यक्रम": "course",
+    "विषय": "course",
+    "डिग्री": "degree",
+    "पढ़ाई": "course",
+    "शिक्षक": "teacher",
+    "टीचर": "teacher",
+    "प्रोफेसर": "teacher",
+    "फैकल्टी": "teacher",
+    "फीस": "fee",
+    "शुल्क": "fee",
+    "पैसा": "fee",
+    "पैसे": "fee",
+    "पेमेंट": "fee",
+    "कहाँ": "where",
+    "कहां": "where",
+    "स्थान": "location",
+    "पता": "location",
+    "मैप": "location",
+    "नक्शा": "location",
+    "हेल्पडेस्क": "desk",
+    "नोटिस": "notice",
+    "सूचना": "notice",
+    "परीक्षा": "exam",
+    "इवेंट": "event",
+    "कार्यक्रम": "event",
+    "गतिविधि": "activity",
+    "मीटिंग": "meeting",
+    "मुलाकात": "meeting",
+    "शिकायत": "complaint",
+    "समस्या": "complaint",
+    "एडमिशन": "admission",
+    "प्रवेश": "admission",
+    "दाखिला": "admission",
+    "सब": "summary",
+    "सभी": "summary",
+    # Romanized Hinglish
+    "padhai": "course",
+    "shikshak": "teacher",
+    "shulk": "fee",
+    "paisa": "fee",
+    "paise": "fee",
+    "kaha": "where",
+    "kahan": "where",
+    "jagah": "location",
+    "suchna": "notice",
+    "pariksha": "exam",
+    "karyakram": "event",
+    "shikayat": "complaint",
+    "samasya": "complaint",
+    "pravesh": "admission",
+    "dakhila": "admission",
+    "sab": "summary",
+    "sabhi": "summary",
+}
+
 
 def _extract_keywords(question: str) -> list[str]:
-    words = re.findall(r"[a-zA-Z0-9]+", question.lower())
-    return [w for w in words if len(w) >= 2 and w not in STOP_WORDS]
+    lowered = question.lower()
+    ascii_words = re.findall(r"[a-z0-9]+", lowered)
+    unicode_tokens = re.findall(r"[^\s\.,?!;:\"'()\[\]{}]+", lowered)
+
+    result: list[str] = []
+    for tok in unicode_tokens:
+        mapped = HINDI_TO_ENGLISH_KEYWORDS.get(tok)
+        if mapped and mapped not in result:
+            result.append(mapped)
+
+    for w in ascii_words:
+        mapped = HINDI_TO_ENGLISH_KEYWORDS.get(w, w)
+        if len(mapped) >= 2 and mapped not in STOP_WORDS and mapped not in result:
+            result.append(mapped)
+    return result
 
 
 def _is_postgresql(db: Session) -> bool:
@@ -368,6 +439,8 @@ def call_llm_with_facts(
     prompt = (
         "You are a helpful, friendly college mentor ('Sir') at the AI Help Desk. "
         "Give a clear, direct, natural answer to the student or visitor using ONLY the FACTS below. "
+        "Reply in the same language the user used or requested (for example, reply in natural Hindi "
+        "if the user writes in Hindi or asks for Hindi; otherwise reply in English). "
         "Do NOT mention database queries, search keywords, or internal labels, and do NOT invent facts. "
         "If the facts do not answer the question, reply exactly: CANNOT_ANSWER.\n\n"
         "FACTS:\n"
@@ -442,8 +515,8 @@ def answer_helpdesk_question(
     """
     role = current_user.role if current_user is not None else "visitor"
     lowered_tokens = set(re.findall(r"[a-zA-Z0-9]+", question.lower()))
-    is_where_question = "where" in lowered_tokens
     keywords = _extract_keywords(question)
+    is_where_question = "where" in lowered_tokens or "where" in keywords
     recent_history = (history or [])[-6:]
     search_query = question
 
